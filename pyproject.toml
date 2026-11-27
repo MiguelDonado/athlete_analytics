@@ -1,0 +1,20 @@
+[project]
+name = "athlete-analytics"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "MiguelDonado", email = "miguel.5799@hotmail.es" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+athlete-analytics = "athlete_analytics:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
