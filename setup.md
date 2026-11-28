@@ -70,6 +70,20 @@ returns a different refresh token, the file is overwritten with the new one
 | `STRAVA_CLIENT_SECRET` | `.env` | Never |
 | `STRAVA_ATHLETE_ID` (optional) | `.env` | Never |
 | `refresh_token` | `include/strava_token.json` | Yes, Strava may rotate it on any refresh |
+| `AIRFLOW_CONN_ATHLETE_DB` | `.env` | Only if the DB password changes |
+
+#### `AIRFLOW_CONN_ATHLETE_DB`: how the DAG connects to Postgres
+
+```
+AIRFLOW_CONN_ATHLETE_DB='postgresql://athlete:<password>@athlete-db:5432/athlete_analytics'
+```
+
+- Used by the `athlete_pipeline` DAG (`dags/athlete_pipeline.py`) to write to the
+  bronze tables.
+- The name doesn't appear in the code. The DAG only uses the connection id,
+  `CONN_ID = "athlete_db"` (e.g. `PostgresHook(postgres_conn_id=CONN_ID)`).
+  Airflow looks for an environment variable called `AIRFLOW_CONN_` + the id in
+  uppercase, and connects with the URL in it.
 
 #### `.env`: values that never change
 

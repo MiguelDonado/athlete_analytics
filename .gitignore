@@ -11,4 +11,5 @@ wheels/
 
 # Secrets
 .env
+athlete-db.env
 include/strava_token.json

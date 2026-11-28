@@ -1,0 +1,17 @@
+services:
+  athlete-db:
+    image: postgres:17
+    # POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB (out of git; template: athlete-db.env.example).
+    # Only applied on the first start, when the volume is empty.
+    env_file:
+      - ./athlete-db.env
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - athlete_db_data:/var/lib/postgresql/data
+    # Astro's network, so Airflow reaches it as host `athlete-db`
+    networks:
+      - airflow
+
+volumes:
+  athlete_db_data:
