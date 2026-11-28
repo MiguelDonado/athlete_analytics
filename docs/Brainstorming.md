@@ -18,18 +18,21 @@
   - Based on the insights about the execution, it could tell me if it was well executed or not.
 
 **Data:**
-0
 By looking at strava in the laptop, I care about the following data:
 
 Relevant:
 
 - Laps tab: Whole table. Detect and remove very small laps, that are basically errors from pressing the watch more than once.
+  - Endpoint: GET /activities/{id} (laps field)
 
 - Overview: Date, place, distance, moving time, elevation, elapsed time, calories, weather, splits.
+  - Endpoint: GET /activities/{id}
 
-  From the plot: At each moment: Elevation, grade, heart rate and distance.
+ - From the plot: At each moment: Elevation, grade, heart rate and distance.
+   - Endpoint: GET /activities/{id}/streams
 
 - Private notes: Training info. Structure I will follow:
+  - Endpoint: GET /activities/{id} (under private_note field)
 
   - First line: Big title of training (triangular, fartlek, caco...)
 
