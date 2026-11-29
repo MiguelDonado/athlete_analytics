@@ -27,3 +27,11 @@ CONN_ID = "athlete_db"
 STREAM_KEYS = "time,distance,altitude,velocity_smooth,heartrate,grade_smooth"
 # Refresh token file, inside the Airflow containers (include/ is mounted)
 TOKEN_FILE = Path("/usr/local/airflow/include/strava_token.json")
+
+##########################
+# dbt
+##########################
+# dbt project folder, inside the Airflow containers (include/ is mounted)
+DBT_PROJECT_DIR = Path("/usr/local/airflow/include/dbt")
+# dbt program, installed in its own venv by the Dockerfile
+DBT_EXECUTABLE = Path("/usr/local/airflow/dbt_venv/bin/dbt")

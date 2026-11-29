@@ -1,0 +1,6 @@
+sources:
+  - name: bronze          # source's name inside dbt. It's the first argument of source()
+    schema: bronze        # the real schema in Postgres
+    tables:
+      - name: activity
+      - name: activity_stream

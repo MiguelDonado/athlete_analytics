@@ -13,3 +13,7 @@ wheels/
 .env
 athlete-db.env
 include/strava_token.json
+
+# dbt
+include/dbt/target/
+include/dbt/logs/
