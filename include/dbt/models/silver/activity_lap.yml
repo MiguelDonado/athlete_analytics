@@ -1,0 +1,27 @@
+models:
+  - name: activity_lap
+    data_tests:
+      # Primary key: one row per (activity_id, lap_index)
+      # The key here is two columns, and dbt's built-in unique checks only one. 
+      # The trick is to test uniqueness of the two glued into one text value
+      - unique:
+          column_name: "activity_id || '-' || lap_index"
+    columns:
+      - name: activity_id
+        data_tests: [not_null]
+      - name: lap_index
+        data_tests: [not_null]
+      - name: elapsed_time
+        data_tests: [not_null]
+      - name: distance
+        data_tests: [not_null]
+      - name: average_speed
+        data_tests: [not_null]
+      - name: average_heartrate
+        data_tests: [not_null]
+      - name: total_elevation_gain
+        data_tests: [not_null]
+      - name: start_index
+        data_tests: [not_null]
+      - name: end_index
+        data_tests: [not_null]
