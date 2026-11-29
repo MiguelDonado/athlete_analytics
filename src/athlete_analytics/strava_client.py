@@ -1,18 +1,15 @@
 import json
 import os
-from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
+
+from athlete_analytics.config import TOKEN_FILE
 
 load_dotenv()
 
 API_BASE = "https://www.strava.com/api/v3"
 TOKEN_URL = "https://www.strava.com/oauth/token"
-
-# <project root>/include/strava_token.json. include/ is mounted into the Astro
-# containers, so local runs and Airflow runs share the same file.
-TOKEN_FILE = Path(__file__).resolve().parents[2] / "include" / "strava_token.json"
 
 
 def get_access_token() -> str:

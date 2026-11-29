@@ -61,3 +61,7 @@ Example:
   1. See the insights the LLM generated about the training.
   2. Filter by type of training, and being able to see the trends for that kind of training. For example I wanna know if when doing this triangular training, I have improved 4x(4' uphill R3 + 2' downhill R2 + 1' stopped + 2' flat R3 + 1' stopped) over time.
 - Over time I can apply math concepts with the data, but I want to start simple.
+
+**Private Notes**:
+- First line: Type of activity
+- Second line, details using R0-R4 notation

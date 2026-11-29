@@ -16,6 +16,7 @@ healthchecks.io, with the logic of "no news is bad news". We receive an email in
 """
 
 import json
+import logging
 import os
 from datetime import timedelta
 
@@ -28,6 +29,8 @@ from pendulum import datetime
 from athlete_analytics.config import CONN_ID, SQL_DIR, STREAM_KEYS, read_sql
 from athlete_analytics.healthchecks import ping_failure
 from athlete_analytics.strava_client import get_access_token, strava_get
+
+logger = logging.getLogger(__name__)
 
 
 def _on_task_ping_failure(context):
@@ -50,6 +53,7 @@ def _on_task_ping_failure(context):
         "on_failure_callback": _on_task_ping_failure,  # Called only when the task fails for good
     },
     tags=["strava"],
+    is_paused_upon_creation=False,
     # Folder where Airflow looks for .sql files
     template_searchpath=str(SQL_DIR),
 )
@@ -90,10 +94,21 @@ def athlete_pipeline():
                     parameters={"activity_ids": ids},
                 )
             }
-            return [id for id in ids if id not in stored_ids]
+            new = [a for a in activities if a["id"] not in stored_ids]
+
+            if not new:
+                logger.info("No new activities: %d found in the week, all already stored", len(ids))
+                return []
+            logger.info("%d new activities (%d already stored):", len(new), len(stored_ids))
+            for a in new:
+                logger.info("  %s | %s | %s", a["id"], a["start_date_local"], a["name"])
+            return [a["id"] for a in new]
 
         @task
         def load_activities(ids: list[int]):
+            if not ids:
+                logger.info("Nothing to load")
+                return
             token = get_access_token()
             conn = PostgresHook(postgres_conn_id=CONN_ID).get_conn()
             try:
@@ -119,6 +134,7 @@ def athlete_pipeline():
                     #   Without commit (rollback, error, close), Postgres rolls them back
                     # One commit per activity: if a later one fails, earlier ones stay stored.
                     conn.commit()
+                    logger.info("Stored activity %s", activity_id)
             finally:
                 conn.close()
 

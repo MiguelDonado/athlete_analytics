@@ -25,3 +25,5 @@ CONN_ID = "athlete_db"
 ##########################
 # Streams requested from GET /activities/{id}/streams
 STREAM_KEYS = "time,distance,altitude,velocity_smooth,heartrate,grade_smooth"
+# Refresh token file, inside the Airflow containers (include/ is mounted)
+TOKEN_FILE = Path("/usr/local/airflow/include/strava_token.json")
