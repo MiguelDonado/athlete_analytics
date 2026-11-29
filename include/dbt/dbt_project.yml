@@ -1,0 +1,14 @@
+name: athlete_analytics
+version: "1.0.0"
+
+# Which profile in profiles.yml to use for the connection (step 3)
+profile: athlete_analytics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  athlete_analytics:     # must match `name` above
+    silver:              # applies to every model in models/silver/
+      +schema: silver
+      +materialized: table

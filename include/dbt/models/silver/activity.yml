@@ -1,0 +1,21 @@
+models:
+  - name: activity          # must match the .sql file name
+    columns:
+      - name: activity_id
+        data_tests: [unique, not_null]
+      - name: start_date_local
+        data_tests: [not_null]
+      - name: distance
+        data_tests: [not_null]
+      - name: moving_time
+        data_tests: [not_null]
+      - name: elapsed_time
+        data_tests: [not_null]
+      - name: private_note
+        data_tests: [not_null]
+      - name: total_elevation_gain
+        data_tests: [not_null]
+      - name: calories
+        data_tests: [not_null]
+      - name: average_heartrate
+        data_tests: [not_null]

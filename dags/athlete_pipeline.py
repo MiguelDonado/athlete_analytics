@@ -24,9 +24,18 @@ import requests
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.providers.postgres.hooks.postgres import PostgresHook
 from airflow.sdk import dag, task, task_group
+from cosmos import DbtTaskGroup, ExecutionConfig, ProfileConfig, ProjectConfig
+from cosmos.profiles import PostgresUserPasswordProfileMapping
 from pendulum import datetime
 
-from athlete_analytics.config import CONN_ID, SQL_DIR, STREAM_KEYS, read_sql
+from athlete_analytics.config import (
+    CONN_ID,
+    DBT_EXECUTABLE,
+    DBT_PROJECT_DIR,
+    SQL_DIR,
+    STREAM_KEYS,
+    read_sql,
+)
 from athlete_analytics.healthchecks import ping_failure
 from athlete_analytics.strava_client import get_access_token, strava_get
 
@@ -140,11 +149,34 @@ def athlete_pipeline():
 
         create_tables >> load_activities(list_new_activity_ids())
 
+    # DbtTaskGroup: Reads your dbt project and creates one Airflow task
+    # group with tasks for every model, like your bronze() group. Cosmos 
+    # works out the order between models from ref()/source()
+    dbt = DbtTaskGroup(
+        # One group for all dbt models
+        group_id="dbt",
+        # Where the dbt project is
+        project_config=ProjectConfig(DBT_PROJECT_DIR),
+        # Builds dbt's profile from the Airflow connection, so there's no profiles.yml
+        profile_config=ProfileConfig(
+            profile_name="athlete_analytics",   # must match `profile:` in dbt_project.yml
+            target_name="prod",
+            # Reads the athlete_db connection and builds the profile from it
+            profile_mapping=PostgresUserPasswordProfileMapping(
+                conn_id=CONN_ID,
+                # Fallback schema for a model that doesnt say where it goes.
+                profile_args={"schema": "public"},
+            ),
+        ),
+        # Where the dbt program is (its own venv)
+        execution_config=ExecutionConfig(dbt_executable_path=DBT_EXECUTABLE),
+    )
+    
     @task
     def ping_success():
         requests.get(os.environ["HEALTHCHECK_URL"], timeout=10).raise_for_status()
 
-    bronze() >> ping_success()
+    bronze() >> dbt >> ping_success()
 
 
 athlete_pipeline()

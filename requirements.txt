@@ -2,3 +2,8 @@
 
 # Lets Airflow talk to the database
 apache-airflow-providers-postgres
+
+# Cosmos: 
+# - Bridge between Airflow and dbt. It turns dbt project into airflow tasks. 
+# - It lives inside Airflow and runs the dbt program when a task executes.
+astronomer-cosmos==1.16.0

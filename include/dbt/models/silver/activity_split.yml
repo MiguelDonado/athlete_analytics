@@ -1,0 +1,24 @@
+models:
+  - name: activity_split
+    data_tests:
+      # Primary key: one row per (activity_id, split)
+      - unique:
+          # || is SQL's operator for gluing text together (concatenation).
+          column_name: "activity_id || '-' || split"
+    columns:
+      - name: activity_id
+        data_tests: [not_null]
+      - name: split
+        data_tests: [not_null]
+      - name: distance
+        data_tests: [not_null]
+      - name: elapsed_time
+        data_tests: [not_null]
+      - name: average_speed
+        data_tests: [not_null]
+      - name: average_grade_adjusted_speed
+        data_tests: [not_null]
+      - name: average_heartrate
+        data_tests: [not_null]
+      - name: elevation_difference
+        data_tests: [not_null]
