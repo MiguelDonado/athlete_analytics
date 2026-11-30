@@ -12,3 +12,6 @@ models:
     silver:              # applies to every model in models/silver/
       +schema: silver
       +materialized: table
+    gold:                # applies to every model in models/gold/
+      +schema: gold
+      +materialized: table
