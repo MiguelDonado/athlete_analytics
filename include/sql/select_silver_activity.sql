@@ -5,8 +5,6 @@ SELECT
     moving_time,
     elapsed_time,
     total_elevation_gain,
-    average_heartrate,
-    start_lat,
-    start_lng
+    average_heartrate
 FROM silver.activity
 WHERE activity_id = %(activity_id)s;

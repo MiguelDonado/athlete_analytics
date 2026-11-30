@@ -2,6 +2,8 @@ just ignore the weather for now
 failure_modes
 logging
 what to do with very small laps
+singular/customized tests...ap
+apply some useful mathematical concept. 
 
 ## Moving to AWS S3
 Option A (my recommendation): S3 as the landing zone, Postgres keeps a loaded copy

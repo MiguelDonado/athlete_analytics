@@ -5,8 +5,6 @@
 SELECT
     activity_id,
     (payload->>'start_date_local')::TIMESTAMP     AS start_date_local,
-    (payload->'start_latlng'->>0)::NUMERIC(9, 6)  AS start_lat,
-    (payload->'start_latlng'->>1)::NUMERIC(9, 6)  AS start_lng,
     (payload->>'distance')::NUMERIC               AS distance,
     (payload->>'moving_time')::INTEGER            AS moving_time,
     (payload->>'elapsed_time')::INTEGER           AS elapsed_time,
