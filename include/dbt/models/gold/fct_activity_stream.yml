@@ -1,0 +1,30 @@
+models:
+  - name: fct_activity_stream
+    data_tests:
+      # Primary key: one row per (activity_id, sample_index)
+      - unique:
+          column_name: "activity_id || '-' || sample_index"
+    columns:
+      - name: activity_id
+        data_tests: [not_null]
+      - name: sample_index
+        data_tests: [not_null]
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time
+        data_tests: [not_null]
+      - name: distance_km
+        data_tests: [not_null]
+      - name: altitude
+        data_tests: [not_null]
+      # No not_null: pace is NULL while stopped (speed 0), there's no pace then
+      - name: pace_s_per_km
+      - name: heartrate
+        data_tests: [not_null]
+      - name: grade_smooth
+        data_tests: [not_null]

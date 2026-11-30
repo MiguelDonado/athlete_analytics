@@ -1,0 +1,30 @@
+models:
+  - name: fct_activity_split
+    data_tests:
+      # Primary key: one row per (activity_id, split)
+      - unique:
+          column_name: "activity_id || '-' || split"
+    columns:
+      - name: activity_id
+        data_tests: [not_null]
+      - name: split
+        data_tests: [not_null]
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: distance_km
+        data_tests: [not_null]
+      - name: elapsed_time_s
+        data_tests: [not_null]
+      - name: pace_s_per_km
+        data_tests: [not_null]
+      - name: grade_adjusted_pace_s_per_km
+        data_tests: [not_null]
+      - name: average_heartrate
+        data_tests: [not_null]
+      - name: elevation_difference
+        data_tests: [not_null]
